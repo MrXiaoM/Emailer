@@ -10,7 +10,7 @@ contents:
      - "&7Click here to select a template and"
      - "&7send an email to anyone you want!"
   1:
-    item: "WOOL;1;3"
+    item: "GREEN_WOOL;1"
     name: "&fPlayer Manager"
     action: "GOTO_PLAYER_MANAGER"
     lore:

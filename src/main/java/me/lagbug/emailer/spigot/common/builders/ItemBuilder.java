@@ -17,14 +17,13 @@ public class ItemBuilder {
 	private final ItemStack item;
 	private final ItemMeta meta;
 
-	@SuppressWarnings("deprecation")
-	public ItemBuilder(Material material, int amount, byte id) {
-		item = new ItemStack(material, amount, id);
+	public ItemBuilder(Material material, int amount) {
+		item = new ItemStack(material, amount);
 		meta = item.getItemMeta();
 	}
 
 	public ItemBuilder(Material material) {
-		this(material, 1, (byte) 0);
+		this(material, 1);
 	}
 
 	public ItemBuilder setDisplayName(String name) {

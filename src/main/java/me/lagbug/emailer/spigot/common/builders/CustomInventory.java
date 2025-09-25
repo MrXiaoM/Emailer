@@ -94,8 +94,7 @@ public abstract class CustomInventory implements Listener {
 				lore.replaceAll(text -> PlaceholderAPI.setPlaceholders(getPlayer(), text));
 			}
 
-			ItemStack item = new ItemBuilder(Material.valueOf(stackData[0]), Integer.valueOf(stackData[1]),
-					Byte.valueOf(stackData[2])).setDisplayName(name).setLore(lore).build();
+			ItemStack item = new ItemBuilder(Material.valueOf(stackData[0]), Integer.valueOf(stackData[1])).setDisplayName(name).setLore(lore).build();
 
 			inventory.setItem(Integer.valueOf(key), item);
 		}

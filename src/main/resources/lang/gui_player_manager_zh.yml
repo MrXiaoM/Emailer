@@ -12,14 +12,14 @@ contents:
      - " &7已绑定邮箱：&a%player_linked%"
      - " &7邮箱地址：&6%player_email%"
   2:
-    item: "WOOL;1;1"
+    item: "WHITE_WOOL;1"
     name: "&f强制验证"
     action: "FORCE_VERIFY"
     lore:
      - "&7点击此处为该玩家"
      - "&7强制绑定邮箱地址。"
   3:
-    item: "WOOL;1;2"
+    item: "RED_WOOL;1"
     name: "&f取消验证"
     action: "UN_VERIFY"
     lore:

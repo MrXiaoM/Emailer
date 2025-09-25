@@ -89,11 +89,9 @@ public class InventoryBuilder {
 				}
 				
 				ItemStack item = new ItemBuilder(
-						stackData[0].equals("FLASHING_GLASS") ? Material.valueOf("STAINED_GLASS_PANE")
-								: Material.valueOf(stackData[0]),
-						Integer.valueOf(stackData[1]),
-						stackData[0].equals("FLASHING_GLASS") ? (byte) new Random().nextInt(10)
-								: Byte.valueOf(stackData[2])).setDisplayName(name).setLore(lore).build();
+								stackData[0].equals("FLASHING_GLASS") ? Material.valueOf("WHITE_STAINED_GLASS_PANE")
+										: Material.valueOf(stackData[0]),
+								Integer.valueOf(stackData[1])).setDisplayName(name).setLore(lore).build();
 
 				InventoryFill invf = new InventoryFill(inventory);
 				new BukkitRunnable() {

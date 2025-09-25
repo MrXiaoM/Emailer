@@ -12,14 +12,14 @@ contents:
      - " &7Linked: &a%player_linked%"
      - " &7Email Address: &6%player_email%"
   2:
-    item: "WOOL;1;1"
+    item: "WHITE_WOOL;1"
     name: "&fForce Verify"
     action: "FORCE_VERIFY"
     lore:
      - "&7Click here to forcefully link this"
      - "&7player with an email address."
   3:
-    item: "WOOL;1;2"
+    item: "RED_WOOL;1"
     name: "&fUn-Verify"
     action: "UN_VERIFY"
     lore:

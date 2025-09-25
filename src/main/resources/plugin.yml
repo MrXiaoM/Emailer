@@ -5,6 +5,7 @@ description: Send real emails to your players.
 softdepend: [PlaceholderAPI]
 author: LagBug
 folia-supported: true
+api-version: '1.21'
 commands:
  emailer:
   description: The main command for the emailer plugin. Contains admin commands mostly.
