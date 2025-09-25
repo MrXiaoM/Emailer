@@ -1,5 +1,6 @@
 package me.lagbug.emailer.spigot.common.builders;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -94,7 +95,29 @@ public abstract class CustomInventory implements Listener {
 				lore.replaceAll(text -> PlaceholderAPI.setPlaceholders(getPlayer(), text));
 			}
 
-			ItemStack item = new ItemBuilder(Material.valueOf(stackData[0]), Integer.valueOf(stackData[1])).setDisplayName(name).setLore(lore).build();
+			// Add safety net for legacy material names
+			String materialName = stackData[0];
+			if (materialName.equals("WOOL")) {
+				// Default to white wool if no data value specified
+				materialName = "WHITE_WOOL";
+			} else if (materialName.equals("STAINED_GLASS_PANE")) {
+				materialName = "WHITE_STAINED_GLASS_PANE";
+			} else if (materialName.equals("STAINED_CLAY")) {
+				materialName = "TERRACOTTA";
+			} else if (materialName.equals("INK_SACK")) {
+				materialName = "INK_SAC";
+			}
+
+			ItemStack item;
+			try {
+				item = new ItemBuilder(Material.valueOf(materialName), Integer.valueOf(stackData[1])).setDisplayName(name).setLore(lore).build();
+			} catch (IllegalArgumentException e) {
+				// If material name is invalid, use paper as fallback
+				CommonUtils.forceLog("Warning: Invalid material name '" + materialName + "' in GUI configuration");
+				List<String> fallbackLore = new ArrayList<>();
+				fallbackLore.add("&7Please check the configuration file");
+				item = new ItemBuilder(Material.PAPER, 1).setDisplayName("&cInvalid Material: " + materialName).setLore(fallbackLore).build();
+			}
 
 			inventory.setItem(Integer.valueOf(key), item);
 		}
